@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber One — Interactive Cryptography Lab &amp; Hacker Mission</title>
+  <meta name="description" content="Cyber One is an interactive cryptography lab and hacker-mission game featuring 9 classical, symmetric, and asymmetric ciphers powered by vanilla JS and the Web Crypto API.">
+  <meta name="theme-color" content="#0a0e14">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cyber One — Interactive Cryptography Lab &amp; Hacker Mission">
+  <meta property="og:description" content="Explore 9 ciphers from Caesar to RSA-2048 and complete Operation Cyber One in this zero-server cryptography lab.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cyber One — Interactive Cryptography Lab &amp; Hacker Mission">
+  <meta name="twitter:description" content="Explore 9 ciphers from Caesar to RSA-2048 and complete Operation Cyber One in this zero-server cryptography lab.">
+
+  <!-- Inline SVG Shield Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300e5ff'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4L8 14v18c0 15 10.2 26.8 24 30 13.8-3.2 24-15 24-30V14L32 4z' fill='%230a0e14' stroke='url(%23g)' stroke-width='4'/%3E%3Crect x='23' y='29' width='18' height='14' rx='3' fill='url(%23g)'/%3E%3Cpath d='M26 29v-5a6 6 0 0 1 12 0v5' fill='none' stroke='%2300e5ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#app" class="skip-link">Skip to main content</a>
+
+  <!-- Moving cyber grid backdrop -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Secure Context Warning Banner (shown when window.isSecureContext === false) -->
+  <div id="insecure-banner" class="insecure-banner" role="alert" hidden>
+    <span class="insecure-icon" aria-hidden="true">&#9888;</span>
+    <span>
+      <strong>Insecure context detected:</strong> Web Crypto API (AES &amp; RSA) requires HTTPS or <code>localhost</code>. Classical ciphers still work offline.
+    </span>
+    <button type="button" id="dismiss-insecure" class="btn-icon" aria-label="Dismiss warning">&times;</button>
+  </div>
+
+  <!-- Site Header (hidden on #home) -->
+  <header id="site-header" class="site-header" hidden>
+    <div class="header-inner">
+      <a href="#home" class="brand" aria-label="Cyber One Home">
+        <svg class="brand-icon" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+          <defs>
+            <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00e5ff"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 2L4 8v10c0 8.5 6 15.2 14 17 8-1.8 14-8.5 14-17V8L18 2z" fill="none" stroke="url(#shieldGrad)" stroke-width="2.2"/>
+          <rect x="13" y="16" width="10" height="8" rx="1.8" fill="url(#shieldGrad)"/>
+          <path d="M15 16v-2.8a3 3 0 0 1 6 0V16" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">Cyber <span class="accent">One</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link" data-route="home">Home</a>
+        <a href="#ciphers" class="nav-link" data-route="ciphers">Ciphers</a>
+        <a href="#mission" class="nav-link" data-route="mission">Mission</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="btn-icon theme-toggle" aria-label="Toggle light or dark mode" title="Toggle theme">
+          <span class="theme-icon-dark" aria-hidden="true">&#9788;</span>
+          <span class="theme-icon-light" aria-hidden="true">&#9790;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA View Container -->
+  <main id="app" class="app-main" tabindex="-1"></main>
+
+  <!-- Site Footer (hidden on #home) -->
+  <footer id="site-footer" class="site-footer" hidden>
+    <div class="footer-inner">
+      <p><strong>Cyber One</strong> &mdash; Security Course Project &bull; Supervised by <strong>Dr. David Kamal</strong></p>
+    </div>
+  </footer>
+
+  <!-- Confetti Canvas for Mission Success -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
